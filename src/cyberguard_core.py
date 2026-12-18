@@ -395,6 +395,44 @@ class SyntheticTrafficGenerator:
             data.append(rec)
 
         df = pd.DataFrame(data)
+
+        # --------------------------------------------------------------------
+        # 4. Realistic Network Telemetry Perturbations & Natural Overlap
+        # --------------------------------------------------------------------
+        # Real-world network traffic contains jitter, occasional dropped packets,
+        # ambient background noise, and ambiguous borderline flows.
+        noise_features = [
+            "flow_duration", "packet_rate", "byte_rate", "serror_rate",
+            "same_srv_rate", "diff_srv_rate", "dst_host_same_src_port_rate"
+        ]
+        for col in noise_features:
+            col_std = float(df[col].std())
+            if col_std > 0:
+                jitter = np.random.normal(0, col_std * 0.12, size=len(df))
+                df[col] = np.clip(df[col] + jitter, 0.0, None)
+                if "rate" in col:
+                    df[col] = np.clip(df[col], 0.0, 1.0)
+                df[col] = df[col].round(4)
+
+        # Realistic network overlap: occasional benign login failures (e.g. typos, expired tokens)
+        benign_indices = df[df["label"] == "BENIGN"].index
+        failed_login_benign = np.random.choice(benign_indices, size=int(0.06 * len(benign_indices)), replace=False)
+        df.loc[failed_login_benign, "failed_logins"] = np.random.randint(1, 4, size=len(failed_login_benign))
+
+        # Ambient background TCP reset / rejection noise in benign sessions
+        serror_noise_idx = np.random.choice(benign_indices, size=int(0.08 * len(benign_indices)), replace=False)
+        df.loc[serror_noise_idx, "serror_rate"] = np.random.uniform(0.10, 0.45, size=len(serror_noise_idx)).round(4)
+
+        # Borderline / overlapping flow signatures across known attacks and benign (3.5% ambiguous traffic)
+        known_mask = ~df["label"].isin(cls.ZERO_DAY_ATTACK_TYPES)
+        known_idx = df[known_mask].index
+        ambiguous_idx = np.random.choice(known_idx, size=int(0.035 * len(known_idx)), replace=False)
+        for idx in ambiguous_idx:
+            curr_lbl = df.loc[idx, "label"]
+            cand_lbls = [c for c in ["BENIGN"] + cls.KNOWN_ATTACK_TYPES if c != curr_lbl]
+            df.loc[idx, "label"] = np.random.choice(cand_lbls)
+            df.loc[idx, "is_attack"] = 0 if df.loc[idx, "label"] == "BENIGN" else 1
+
         # Shuffle rows
         df = df.sample(frac=1.0, random_state=random_state).reset_index(drop=True)
         return df

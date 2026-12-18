@@ -1,0 +1,15 @@
+{
+  "input_dim": 28,
+  "latent_dim": 8,
+  "hidden_layers": [
+    64,
+    32,
+    16
+  ],
+  "dropout_rate": 0.1,
+  "learning_rate": 0.001,
+  "threshold": 0.4038986936211586,
+  "mean_benign_loss": 0.06891161948442459,
+  "std_benign_loss": 0.111662358045578,
+  "is_trained": true
+}

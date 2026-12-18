@@ -1,0 +1,117 @@
+{
+  "model_name": "Path A - Supervised XGBoost Known-Attack Detector",
+  "dataset": "data/synthetic/test_known_traffic.csv",
+  "total_samples": 3600,
+  "evaluation_protocol": "Independent held-out test evaluation with retrained weights on realistic network telemetry",
+  "overall_metrics": {
+    "overall_accuracy": 0.9680555555555556,
+    "macro_precision": 0.969605095068895,
+    "macro_recall": 0.9301155982685899,
+    "macro_f1_score": 0.9491664691900766,
+    "weighted_precision": 0.9681291058475794,
+    "weighted_recall": 0.9680555555555556,
+    "weighted_f1_score": 0.9676724235056821
+  },
+  "per_class_metrics": {
+    "BENIGN": {
+      "precision": 0.9670146137787057,
+      "recall": 0.9961290322580645,
+      "f1_score": 0.9813559322033898,
+      "support": 2325,
+      "ovr_accuracy": 0.9755555555555555
+    },
+    "Botnet_C2": {
+      "precision": 0.9629629629629629,
+      "recall": 0.9285714285714286,
+      "f1_score": 0.9454545454545454,
+      "support": 252,
+      "ovr_accuracy": 0.9925
+    },
+    "Brute_Force_SSH": {
+      "precision": 0.97165991902834,
+      "recall": 0.9230769230769231,
+      "f1_score": 0.9467455621301775,
+      "support": 260,
+      "ovr_accuracy": 0.9925
+    },
+    "DDoS_HTTP_Flood": {
+      "precision": 0.9702127659574468,
+      "recall": 0.9193548387096774,
+      "f1_score": 0.9440993788819876,
+      "support": 248,
+      "ovr_accuracy": 0.9925
+    },
+    "DoS_SYN_Flood": {
+      "precision": 0.9665271966527197,
+      "recall": 0.8988326848249028,
+      "f1_score": 0.9314516129032258,
+      "support": 257,
+      "ovr_accuracy": 0.9905555555555555
+    },
+    "Port_Scan": {
+      "precision": 0.979253112033195,
+      "recall": 0.9147286821705426,
+      "f1_score": 0.9458917835671342,
+      "support": 258,
+      "ovr_accuracy": 0.9925
+    }
+  },
+  "confusion_matrix": [
+    [
+      2316,
+      1,
+      1,
+      1,
+      4,
+      2
+    ],
+    [
+      12,
+      234,
+      2,
+      1,
+      2,
+      1
+    ],
+    [
+      16,
+      0,
+      240,
+      1,
+      2,
+      1
+    ],
+    [
+      15,
+      3,
+      1,
+      228,
+      0,
+      1
+    ],
+    [
+      22,
+      1,
+      0,
+      3,
+      231,
+      0
+    ],
+    [
+      14,
+      4,
+      3,
+      1,
+      0,
+      236
+    ]
+  ],
+  "class_names": [
+    "BENIGN",
+    "Botnet_C2",
+    "Brute_Force_SSH",
+    "DDoS_HTTP_Flood",
+    "DoS_SYN_Flood",
+    "Port_Scan"
+  ]
+}
