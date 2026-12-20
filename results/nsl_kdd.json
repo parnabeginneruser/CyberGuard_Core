@@ -1,0 +1,129 @@
+{
+  "dataset": "NSL-KDD",
+  "source_urls": {
+    "KDDTrain+.txt": "https://raw.githubusercontent.com/jmnwong/NSL-KDD-Dataset/master/KDDTrain%2B.txt",
+    "KDDTest+.txt": "https://raw.githubusercontent.com/jmnwong/NSL-KDD-Dataset/master/KDDTest%2B.txt"
+  },
+  "config": {
+    "random_state": 42,
+    "val_size": 0.15,
+    "zero_day_classes": [
+      "U2R"
+    ],
+    "theta_conf": 0.6,
+    "alpha": 0.5,
+    "svm_implementation": "CalibratedClassifierCV(LinearSVC(C=1.0), cv=3) on full training split",
+    "autoencoder_implementation": "sklearn MLPRegressor symmetric bottleneck (max_iter=30, early_stopping=True)"
+  },
+  "dataset_stats": {
+    "raw_train_rows": 125973,
+    "raw_test_rows": 22544,
+    "dedup_train_rows": 125964,
+    "dedup_test_rows": 22541,
+    "train_split_rows": 107025,
+    "val_split_rows": 18887,
+    "zero_day_train_excluded": 52,
+    "zero_day_test_rows": 200,
+    "n_features_after_ohe": 122,
+    "train_class_counts": {
+      "normal": 57241,
+      "DoS": 39038,
+      "Probe": 9900,
+      "R2L": 846
+    },
+    "test_class_counts": {
+      "normal": 9711,
+      "DoS": 7458,
+      "R2L": 2754,
+      "Probe": 2418,
+      "U2R": 200
+    }
+  },
+  "path_a_models": {
+    "RandomForest": {
+      "accuracy": 0.7601,
+      "precision": 0.9681,
+      "recall": 0.5982,
+      "f1": 0.7395,
+      "fpr": 0.0261,
+      "roc_auc": 0.9577,
+      "zero_day_detection_rate": 0.015
+    },
+    "XGBoost": {
+      "accuracy": 0.7867,
+      "precision": 0.968,
+      "recall": 0.6466,
+      "f1": 0.7753,
+      "fpr": 0.0282,
+      "roc_auc": 0.9636,
+      "zero_day_detection_rate": 0.03
+    },
+    "SVM_LinearSVC_Calibrated": {
+      "accuracy": 0.7602,
+      "precision": 0.921,
+      "recall": 0.633,
+      "f1": 0.7503,
+      "fpr": 0.0718,
+      "roc_auc": 0.8906,
+      "zero_day_detection_rate": 0.055
+    }
+  },
+  "path_b_models": {
+    "IsolationForest": {
+      "accuracy": 0.7252,
+      "precision": 0.9894,
+      "recall": 0.5228,
+      "f1": 0.6841,
+      "fpr": 0.0074,
+      "roc_auc": 0.9444,
+      "tau": 0.53678,
+      "zero_day_detection_rate": 0.12
+    },
+    "Autoencoder_Shallow": {
+      "accuracy": 0.4323,
+      "precision": 0.8696,
+      "recall": 0.0031,
+      "f1": 0.0062,
+      "fpr": 0.0006,
+      "roc_auc": 0.93,
+      "tau": 4.706852,
+      "zero_day_detection_rate": 0.105
+    },
+    "Autoencoder_Deep": {
+      "accuracy": 0.4325,
+      "precision": 0.9744,
+      "recall": 0.003,
+      "f1": 0.0059,
+      "fpr": 0.0001,
+      "roc_auc": 0.9262,
+      "tau": 5.534725,
+      "zero_day_detection_rate": 0.105
+    }
+  },
+  "fusion": {
+    "weighted_score_XGB_DeepAE": {
+      "accuracy": 0.7551,
+      "precision": 0.9679,
+      "recall": 0.5892,
+      "f1": 0.7325,
+      "fpr": 0.0258,
+      "roc_auc": 0.9567,
+      "zero_day_detection_rate": 0.105,
+      "alpha": 0.5,
+      "threshold": 0.5
+    },
+    "confidence_gated_XGB_DeepAE": {
+      "accuracy": 0.7882,
+      "precision": 0.968,
+      "recall": 0.6493,
+      "f1": 0.7772,
+      "fpr": 0.0283,
+      "roc_auc": 0.9567,
+      "zero_day_detection_rate": 0.135,
+      "theta_conf": 0.6,
+      "tau": 5.534725
+    }
+  },
+  "sanity_flags": [],
+  "elapsed_seconds": 201.55
+}
